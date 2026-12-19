@@ -1,0 +1,56 @@
+[
+  {
+    "id": "1fd48020-fbda-43d5-8c48-4798c0d9deb8",
+    "description": "Weekly groceries",
+    "amount": 18450.5,
+    "category": "food",
+    "date": "2026-12-01",
+    "createdAt": "2026-12-12T09:00:00.000Z",
+    "updatedAt": "2026-12-12T09:00:00.000Z"
+  },
+  {
+    "id": "2a6c1b0e-3f4d-4e7a-9b1c-5d2e8f3a4b11",
+    "description": "Monthly bus pass",
+    "amount": 6000,
+    "category": "transport",
+    "date": "2026-12-02",
+    "createdAt": "2026-12-12T09:00:00.000Z",
+    "updatedAt": "2026-12-12T09:00:00.000Z"
+  },
+  {
+    "id": "3b7d2c1f-4a5e-4f8b-8c2d-6e3f9a4b5c22",
+    "description": "Cinema tickets",
+    "amount": 4800,
+    "category": "entertainment",
+    "date": "2026-12-05",
+    "createdAt": "2026-12-12T09:00:00.000Z",
+    "updatedAt": "2026-12-12T09:00:00.000Z"
+  },
+  {
+    "id": "4c8e3d2a-5b6f-4a9c-9d3e-7f4a0b5c6d33",
+    "description": "Internet bill",
+    "amount": 5500,
+    "category": "utilities",
+    "date": "2026-12-07",
+    "createdAt": "2026-12-12T09:00:00.000Z",
+    "updatedAt": "2026-12-12T09:00:00.000Z"
+  },
+  {
+    "id": "5d9f4e3b-6c7a-4b0d-8e4f-8a5b1c6d7e44",
+    "description": "Lunch at campus cafe",
+    "amount": 1900,
+    "category": "food",
+    "date": "2026-12-10",
+    "createdAt": "2026-12-12T09:00:00.000Z",
+    "updatedAt": "2026-12-12T09:00:00.000Z"
+  },
+  {
+    "id": "6e0a5f4c-7d8b-4c1e-9f5a-9b6c2d7e8f55",
+    "description": "Notebook and pens",
+    "amount": 2300,
+    "category": "education",
+    "date": "2026-12-11",
+    "createdAt": "2026-12-12T09:00:00.000Z",
+    "updatedAt": "2026-12-12T09:00:00.000Z"
+  }
+]
