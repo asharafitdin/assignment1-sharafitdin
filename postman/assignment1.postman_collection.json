@@ -1,0 +1,130 @@
+{
+  "info": {
+    "name": "Assignment 1 - Expenses API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "expenseId", "value": "1fd48020-fbda-43d5-8c48-4798c0d9deb8" }
+  ],
+  "item": [
+    {
+      "name": "Endpoints",
+      "item": [
+        {
+          "name": "1. GET / (info)",
+          "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/", "host": ["{{baseUrl}}"], "path": [""] } }
+        },
+        {
+          "name": "2. GET list",
+          "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/api/expenses", "host": ["{{baseUrl}}"], "path": ["api", "expenses"] } }
+        },
+        {
+          "name": "3. GET list filtered by category",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses?category=food",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "expenses"],
+              "query": [{ "key": "category", "value": "food" }]
+            }
+          }
+        },
+        {
+          "name": "4. POST create",
+          "event": [
+            {
+              "listen": "test",
+              "script": { "type": "text/javascript", "exec": ["pm.collectionVariables.set(\"expenseId\", pm.response.json().data.id);"] }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Coffee\",\n  \"amount\": 1200,\n  \"category\": \"food\",\n  \"date\": \"2026-12-18\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/api/expenses", "host": ["{{baseUrl}}"], "path": ["api", "expenses"] }
+          }
+        },
+        {
+          "name": "5. GET one",
+          "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/api/expenses/{{expenseId}}", "host": ["{{baseUrl}}"], "path": ["api", "expenses", "{{expenseId}}"] } }
+        },
+        {
+          "name": "6. PUT replace",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Coffee and cake\",\n  \"amount\": 2500,\n  \"category\": \"food\",\n  \"date\": \"2026-12-18\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/api/expenses/{{expenseId}}", "host": ["{{baseUrl}}"], "path": ["api", "expenses", "{{expenseId}}"] }
+          }
+        },
+        {
+          "name": "7. PATCH update",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 3000\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/api/expenses/{{expenseId}}", "host": ["{{baseUrl}}"], "path": ["api", "expenses", "{{expenseId}}"] }
+          }
+        },
+        {
+          "name": "8. DELETE",
+          "request": { "method": "DELETE", "header": [], "url": { "raw": "{{baseUrl}}/api/expenses/{{expenseId}}", "host": ["{{baseUrl}}"], "path": ["api", "expenses", "{{expenseId}}"] } }
+        }
+      ]
+    },
+    {
+      "name": "Error cases",
+      "item": [
+        {
+          "name": "E1. Invalid JSON (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"description\": \"broken\", ",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/api/expenses", "host": ["{{baseUrl}}"], "path": ["api", "expenses"] }
+          }
+        },
+        {
+          "name": "E2. Validation error (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": -5,\n  \"category\": 3,\n  \"date\": \"2026-02-30\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/api/expenses", "host": ["{{baseUrl}}"], "path": ["api", "expenses"] }
+          }
+        },
+        {
+          "name": "E3. Not found (404)",
+          "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/api/expenses/does-not-exist", "host": ["{{baseUrl}}"], "path": ["api", "expenses", "does-not-exist"] } }
+        },
+        {
+          "name": "E4. Method not allowed (405)",
+          "request": { "method": "PATCH", "header": [], "url": { "raw": "{{baseUrl}}/api/expenses", "host": ["{{baseUrl}}"], "path": ["api", "expenses"] } }
+        }
+      ]
+    }
+  ]
+}
